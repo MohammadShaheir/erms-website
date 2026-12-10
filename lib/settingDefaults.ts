@@ -4,7 +4,7 @@
  * right away and can still be edited from the admin settings page.
  */
 export const SETTING_DEFAULTS: Record<string, string> = {
-  facebook: "https://www.facebook.com/share/1ELYtaoZw6/?mibextid=wwXIfr",
+  founderFacebook: "https://www.facebook.com/share/1ELYtaoZw6/?mibextid=wwXIfr",
   aboutIntro:
     "الجمعية المصرية لدرء المخاطر هي إحدى جمعيات المجتمع المدني.\nإن هدف الجمعية التي أُنشئت من أجله هو نشر ثقافة الأمان ونشر الوعي بالمخاطر من أجل سلامة الفرد والمجتمع.",
   aboutHistory:
