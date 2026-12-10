@@ -6,6 +6,14 @@ import Reveal from "@/components/Reveal";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "من نحن" };
 
+const aboutCards: [string, string, string][] = [
+  ["aboutHistory", "🏛️", "تاريخيًا"],
+  ["aboutFounders", "👥", "المؤسسون"],
+  ["aboutGoals", "🎯", "أهداف الجمعية"],
+  ["aboutMission", "📜", "رسالة الجمعية"],
+  ["aboutTargets", "🤝", "الفئات المستهدفة"],
+];
+
 export default async function AboutPage() {
   const [settings, board, committees] = await Promise.all([
     getSettings(),
@@ -19,24 +27,76 @@ export default async function AboutPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-14">
         <h2 className="section-title">نبذة عن الجمعية</h2>
-        <p className="prose-ar max-w-4xl text-slate-600">{settings.aboutFull ?? ""}</p>
+        <Reveal>
+          <p className="prose-ar max-w-4xl text-lg text-slate-700">{settings.aboutIntro}</p>
+        </Reveal>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="card p-6">
-            <h3 className="mb-3 text-xl font-extrabold text-navy-900">🎯 أهداف الجمعية</h3>
-            <p className="prose-ar text-slate-600">{settings.goals ?? ""}</p>
-          </div>
-          <div className="card p-6">
-            <h3 className="mb-3 text-xl font-extrabold text-navy-900">📋 بيانات الإشهار</h3>
-            <ul className="space-y-2 leading-8 text-slate-600">
-              <li><b>رقم القيد:</b> {settings.regNumber}</li>
-              <li><b>تاريخ الإنشاء:</b> {settings.foundedDate}</li>
-              <li><b>الجهة الإدارية:</b> إدارة جنوب الجيزة الاجتماعية (وزارة التضامن الاجتماعي)</li>
-              <li><b>المقر:</b> {settings.address}</li>
-            </ul>
-          </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {aboutCards.map(([key, icon, title], i) =>
+            settings[key] ? (
+              <Reveal key={key} delay={(i % 2) * 100}>
+                <div className="card h-full border-r-4 border-r-accent p-6">
+                  <h3 className="mb-3 text-xl font-extrabold text-navy-900">
+                    {icon} {title}
+                  </h3>
+                  <p className="prose-ar text-slate-600">{settings[key]}</p>
+                </div>
+              </Reveal>
+            ) : null
+          )}
+          <Reveal delay={100}>
+            <div className="card h-full p-6">
+              <h3 className="mb-3 text-xl font-extrabold text-navy-900">📋 بيانات الإشهار</h3>
+              <ul className="space-y-2 leading-8 text-slate-600">
+                <li><b>رقم القيد:</b> {settings.regNumber}</li>
+                <li><b>تاريخ الإنشاء:</b> {settings.foundedDate}</li>
+                <li><b>الجهة الإدارية:</b> إدارة جنوب الجيزة الاجتماعية (وزارة التضامن الاجتماعي)</li>
+                <li><b>المقر:</b> {settings.address}</li>
+              </ul>
+            </div>
+          </Reveal>
         </div>
+
+        {settings.aboutAchievements && (
+          <Reveal>
+            <div className="mt-10">
+              <h3 className="mb-4 text-2xl font-extrabold text-navy-900">🧯 أنشطة قامت بها الجمعية</h3>
+              <ul className="max-w-4xl space-y-3 leading-8 text-slate-600">
+                {settings.aboutAchievements.split("\n").filter(Boolean).map((line, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-accent" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        )}
       </section>
+
+      {/* Motto */}
+      {settings.aboutMotto && (
+        <section className="bg-gradient-to-l from-navy-900 via-navy-700 to-navy-600 py-12 text-center text-white">
+          <Reveal>
+            <p className="mb-4 font-bold text-navy-100">مفهوم رسالة الجمعية — تتبنى الجمعية مفهوم:</p>
+            <div dir="ltr" className="space-y-1 text-2xl font-extrabold tracking-wider sm:text-3xl">
+              {settings.aboutMotto.split("\n").filter(Boolean).map((line, i) => (
+                <p key={i} className={i % 2 ? "text-accent" : ""}>{line}</p>
+              ))}
+            </div>
+            {settings.facebook && (
+              <a
+                href={settings.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2 text-sm font-bold ring-1 ring-white/30 transition hover:bg-white/20"
+              >
+                تابعونا على فيسبوك
+              </a>
+            )}
+          </Reveal>
+        </section>
+      )}
 
       {/* Board */}
       <section className="bg-navy-50 py-14">

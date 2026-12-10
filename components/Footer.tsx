@@ -35,6 +35,14 @@ export default function Footer({ settings }: { settings: Record<string, string> 
               </li>
             )}
             {settings.phone1 && <li>📞 <span dir="ltr">{settings.phone1}</span></li>}
+            {settings.facebook && (
+              <li>
+                👍{" "}
+                <a href={settings.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+                  صفحتنا على فيسبوك
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>

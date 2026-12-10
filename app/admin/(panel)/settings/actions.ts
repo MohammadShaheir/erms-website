@@ -8,8 +8,9 @@ import bcrypt from "bcryptjs";
 export async function saveSettings(formData: FormData) {
   await requireAdmin();
   const keys = [
-    "siteName", "heroTitle", "heroSubtitle", "aboutBrief", "aboutFull",
-    "goals", "activities", "membership", "email", "phone1", "phone2",
+    "siteName", "heroTitle", "heroSubtitle", "aboutBrief", "aboutIntro",
+    "aboutHistory", "aboutFounders", "aboutGoals", "aboutMission", "aboutTargets",
+    "aboutAchievements", "aboutMotto", "activities", "membership", "email", "phone1", "phone2",
     "address", "facebook", "regNumber", "foundedDate",
   ];
   for (const key of keys) {
