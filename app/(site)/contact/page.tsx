@@ -36,6 +36,15 @@ export default async function ContactPage() {
                 {settings.phone2 && <p dir="ltr" className="text-sm text-slate-600">{settings.phone2}</p>}
               </div>
             )}
+            {settings.facebook && (
+              <div className="card p-6">
+                <div className="mb-1 text-2xl">👍</div>
+                <h3 className="mb-1 font-extrabold text-navy-900">فيسبوك</h3>
+                <a href={settings.facebook} target="_blank" rel="noopener noreferrer" className="text-sm text-navy-600 hover:underline">
+                  تابعوا صفحة الجمعية على فيسبوك
+                </a>
+              </div>
+            )}
           </div>
           <div className="lg:col-span-2">
             <div className="card p-8">

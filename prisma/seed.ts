@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { SETTING_DEFAULTS } from "../lib/settingDefaults";
 
 const db = new PrismaClient();
 
@@ -14,6 +15,7 @@ async function main() {
 
   // ----- Settings -----
   const settings: Record<string, string> = {
+    ...SETTING_DEFAULTS,
     siteName: "الجمعية المصرية لدرء المخاطر",
     heroTitle: "معًا نحو حياة آمنة للمجتمع",
     heroSubtitle:
@@ -46,7 +48,6 @@ async function main() {
     phone1: "",
     phone2: "",
     address: "مبنى 32 ملحق كلية الهندسة – جامعة القاهرة، الجيزة، مصر",
-    facebook: "",
     regNumber: "3880/2011",
     foundedDate: "6/6/2011",
   };

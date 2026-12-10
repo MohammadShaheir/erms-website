@@ -19,8 +19,14 @@ const textFields: [string, string][] = [
 
 const areaFields: [string, string, number][] = [
   ["aboutBrief", "نبذة مختصرة (الصفحة الرئيسية)", 4],
-  ["aboutFull", "نبذة كاملة (صفحة من نحن)", 6],
-  ["goals", "أهداف الجمعية", 3],
+  ["aboutIntro", "نبذة عن الجمعية (صفحة من نحن)", 4],
+  ["aboutHistory", "تاريخيًا", 4],
+  ["aboutFounders", "المؤسسون", 2],
+  ["aboutGoals", "أهداف الجمعية", 2],
+  ["aboutMission", "رسالة الجمعية", 2],
+  ["aboutTargets", "الفئات المستهدفة", 2],
+  ["aboutAchievements", "أنشطة قامت بها الجمعية (كل نشاط في سطر)", 5],
+  ["aboutMotto", "مفهوم رسالة الجمعية (كل جملة في سطر)", 2],
   ["activities", "أنشطة الجمعية (كل نشاط في سطر)", 8],
   ["membership", "شروط العضوية (كل شرط في سطر)", 6],
 ];
