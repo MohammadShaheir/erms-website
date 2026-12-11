@@ -6,5 +6,11 @@ export async function getSettings(): Promise<Record<string, string>> {
   const stored = Object.fromEntries(
     rows.filter((r) => r.value.trim() !== "").map((r) => [r.key, r.value])
   );
-  return { ...SETTING_DEFAULTS, ...stored };
+  const settings = { ...SETTING_DEFAULTS, ...stored };
+  // The society's Facebook link must never be Prof. Fouad Khalaf's personal
+  // page (it was saved there once by mistake); that link lives in founderFacebook.
+  if (settings.facebook && settings.facebook.trim() === settings.founderFacebook?.trim()) {
+    delete settings.facebook;
+  }
+  return settings;
 }
