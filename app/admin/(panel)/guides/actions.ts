@@ -15,6 +15,7 @@ function fields(formData: FormData) {
     dontSteps: text("dontSteps"),
     callWhen: text("callWhen"),
     reviewedBy: text("reviewedBy"),
+    sources: text("sources"),
     order: Number(formData.get("order")) || 0,
     published: formData.get("published") === "on",
   };

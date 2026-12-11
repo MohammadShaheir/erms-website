@@ -124,6 +124,8 @@ model SafetyGuide {
   callWhen  String   @default("")
   // Who reviewed the guide and when, e.g. "م. فلان — ديسمبر 2026". Shown on the page.
   reviewedBy String  @default("")
+  // Sources the guide is based on, one "title|url" per line. Shown on the page.
+  sources    String  @default("")
   order     Int      @default(0)
   published Boolean  @default(true)
   createdAt DateTime @default(now())

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
-import { lines } from "@/lib/emergency";
+import { lines, parseSources } from "@/lib/emergency";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +43,20 @@ export default async function GuidePage({ params }: { params: Promise<{ id: stri
         )}
       </div>
 
-      <div className="mt-10 space-y-1 text-sm text-slate-500">
+      {parseSources(g.sources).length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-2 font-extrabold text-navy-900">المصادر</h2>
+          <ul className="list-disc space-y-1 pr-5 text-sm">
+            {parseSources(g.sources).map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-navy-600 hover:underline">{s.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="mt-6 space-y-1 text-sm text-slate-500">
         {g.reviewedBy && <p className="font-bold text-slate-600">راجعه: {g.reviewedBy}</p>}
         <p>الدليل ده للتوعية ومش بديل عن دورة إسعافات أولية معتمدة. في أي خطر على الحياة اتصل بالطوارئ الأول.</p>
       </div>

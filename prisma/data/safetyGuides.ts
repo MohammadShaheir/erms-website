@@ -1,7 +1,7 @@
 /**
- * First "what to do if" guides, reviewed for content on 2026-12-11. They are
- * seeded as drafts (unpublished): a qualified society member must review them
- * and fill in "reviewed by" from /admin/guides before publishing.
+ * First "what to do if" guides. Each one lists the official first-aid and
+ * fire-safety sources it is based on (checked 2026-12-11); a society member's
+ * name can be added later in "reviewed by" from /admin/guides.
  * Each list field holds one item per line.
  */
 export const SAFETY_GUIDES = [
@@ -17,7 +17,7 @@ export const SAFETY_GUIDES = [
       "انزل على السلم، واتصل بالمطافئ 180 من بره البيت.",
       "لو النار أو الدخان قافلين طريق الخروج: ادخل أوضة فيها شباك واقفل الباب، وسد الفتحات تحت الباب بفوط أو هدوم مبلولة، وقف عند الشباك ونادي أو شاور، واتصل بالمطافئ 180 وقولهم إنت فين بالظبط.",
       "لو هدومك مسكت نار: قف، انزل على الأرض، غطي وشك بإيديك، واتقلّب لحد ما النار تطفى.",
-      "لو حريق زيت في الطاسة: اقفل النار وغطي الطاسة بغطاها أو بصينية، وسيبها متغطية نص ساعة على الأقل.",
+      "لو حريق زيت في الطاسة: متحركهاش، واقفل النار لو تقدر من غير ما تميل فوقها، وبعدين اخرج واقفل باب المطبخ واتصل بالمطافئ 180. الطاسة محتاجة نص ساعة على الأقل علشان تبرد.",
     ],
     dontSteps: [
       "متستخدمش الأسانسير أبدًا وقت الحريق.",
@@ -27,6 +27,11 @@ export const SAFETY_GUIDES = [
       "مترجعش جوه البيت بعد ما تخرج لأي سبب.",
     ],
     callWhen: "اتصل بالمطافئ 180 فورًا لأي حريق مش قادر تطفيه في ثواني، وبالإسعاف 123 لو في إصابات أو حد استنشق دخان.",
+    sources: [
+      "الدفاع المدني بولاية ميزوري: خطة الهروب من الحريق|https://dfs.dps.mo.gov/safetytips/fire-escaping.php",
+      "فرقة إطفاء لندن: حريق الطاسة|https://www.london-fire.gov.uk/safety/the-home/cooking/pan-fires",
+      "إطفاء كامبريدجشير: حريق طاسة الزيت|https://www.cambsfire.gov.uk/home-safety/specific-safety-advice/chip-pan",
+    ],
   },
   {
     title: "تسريب غاز",
@@ -48,6 +53,9 @@ export const SAFETY_GUIDES = [
       "متدورش على مكان التسريب بالنار.",
     ],
     callWhen: "اتصل بطوارئ الغاز 129 أول ما تخرج (ولو أنبوبة بالحماية المدنية 180)، وبالإسعاف 123 لو حد حاسس بدوخة أو صداع شديد أو فقد الوعي.",
+    sources: [
+      "إدارة الخدمات الكهربائية والميكانيكية بهونج كونج: التعامل مع تسريب الغاز|https://emsd.gov.hk/gsp/en/a02.html",
+    ],
   },
   {
     title: "زلزال",
@@ -69,6 +77,9 @@ export const SAFETY_GUIDES = [
       "متولعش نار بعد الزلزال قبل ما تتأكد إن مفيش تسريب غاز.",
     ],
     callWhen: "اتصل بالإسعاف 123 لأي إصابة، وبالحماية المدنية 180 لو في حد محبوس أو مبنى اتأثر.",
+    sources: [
+      "الوكالة الأمريكية لإدارة الطوارئ (Ready.gov): الزلازل|https://www.ready.gov/earthquakes",
+    ],
   },
   {
     title: "صعق كهربائي",
@@ -84,10 +95,15 @@ export const SAFETY_GUIDES = [
     dontSteps: [
       "متلمسش المصاب بإيدك وهو لسه ملامس للتيار.",
       "متستخدمش حاجة معدن أو مبلولة علشان تبعده.",
-      "متقربش من سلك ضغط عالي واقع أو من مصاب ملامس له. ابعد 18 متر على الأقل، وامنع الناس تقرّب، واتصل بطوارئ الكهرباء 121.",
+      "متقربش من سلك ضغط عالي واقع أو من مصاب ملامس له. ابعد 10 متر على الأقل (وأكتر لو السلك بيطلع شرار)، وامنع الناس تقرّب، واتصل بطوارئ الكهرباء 121.",
       "متحطش تلج أو معجون أسنان أو زبدة على الحروق.",
     ],
     callWhen: "أي حد اتصعق محتاج كشف طبي حتى لو باين كويس، لأن الكهربا ممكن تأثر على القلب. اتصل بالإسعاف 123، وبطوارئ الكهرباء 121 لو العطل في الشبكة أو سلك واقع.",
+    sources: [
+      "مايو كلينك: الإسعافات الأولية للصعق الكهربائي|https://www.mayoclinic.org/first-aid/first-aid-electrical-shocks/basics/art-20056695",
+      "وزارة الصحة بولاية فيكتوريا (Better Health): الصعق الكهربائي|https://www.betterhealth.vic.gov.au/health/healthyliving/electric-shock",
+      "الصليب الأحمر الأمريكي: الإنعاش بالضغط على الصدر فقط|https://www.redcross.org/take-a-class/cpr/performing-cpr/hands-only-cpr.html",
+    ],
   },
   {
     title: "اختناق (شرقة / غُصّة)",
@@ -108,6 +124,11 @@ export const SAFETY_GUIDES = [
       "متعملش ضغطات البطن للرضيع أقل من سنة أو للحامل.",
     ],
     callWhen: "اتصل بالإسعاف 123 لو الشخص مش قادر يتنفس أو فقد الوعي، وبعد أي ضغطات على البطن لازم كشف طبي.",
+    sources: [
+      "الصليب الأحمر البريطاني: الاختناق|https://redcross.org.uk/first-aid/learn-first-aid/choking",
+      "مايو كلينك: الإسعافات الأولية للاختناق (الحامل والرضيع)|https://www.mayoclinic.org/health/first-aid-choking/fa00025",
+      "الصليب الأحمر الأمريكي: الإنعاش بالضغط على الصدر فقط|https://www.redcross.org/take-a-class/cpr/performing-cpr/hands-only-cpr.html",
+    ],
   },
   {
     title: "ماس كهربائي",
@@ -126,5 +147,8 @@ export const SAFETY_GUIDES = [
       "متبدلش المفتاح أو الفيوز بواحد أكبر من المطلوب، ولا توصل الأسلاك بنفسك.",
     ],
     callWhen: "اتصل بالمطافئ 180 لو النار مش هتطفى في ثواني، وبطوارئ الكهرباء 121 لو العطل في العداد أو الكابلات الخارجية.",
+    sources: [
+      "إطفاء كورنوال: السلامة من حرائق الكهرباء في البيت|https://www.cornwall.gov.uk/fire-and-rescue-service/keeping-safe/fire-safety/fire-safety-at-home/electrical-fire-safety/",
+    ],
   },
 ];
