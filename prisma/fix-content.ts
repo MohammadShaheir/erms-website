@@ -13,6 +13,8 @@ const db = new PrismaClient();
 const OLD_HISTORY =
   "تأسست الجمعية من قِبل طلبة الدراسات العليا لهندسة المخاطر وأُشهرت في عام 2011 تحت رقم 3880، وتولى رئاستها أ.د/ فؤاد خلف أستاذ هندسة البترول بكلية الهندسة جامعة القاهرة، واتخذت الجمعية مقرًا لها بمبنى 32 بالكلية.";
 
+const DEMO_NEWS_TITLE = "دورة تدريبية جديدة في مكافحة الحرائق";
+
 const textFixes: [string, string][] = [
   // Founders: one wording across the site.
   [
@@ -51,6 +53,16 @@ async function main() {
       console.log(`program "${p.title}" updated`);
       changed++;
     }
+  }
+
+  // Demo news announcing a fire course that isn't actually scheduled.
+  const demo = await db.news.updateMany({
+    where: { title: DEMO_NEWS_TITLE, published: true },
+    data: { published: false },
+  });
+  if (demo.count) {
+    console.log(`news "${DEMO_NEWS_TITLE}" unpublished`);
+    changed += demo.count;
   }
 
   for (const n of await db.news.findMany()) {

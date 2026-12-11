@@ -1,4 +1,4 @@
-import { whatsappLink } from "@/lib/whatsapp";
+import { whatsappContact } from "@/lib/whatsapp";
 import { getSettings } from "@/lib/settings";
 import PageHeader from "@/components/PageHeader";
 import ContactForm from "./ContactForm";
@@ -8,6 +8,7 @@ export const metadata = { title: "اتصل بنا" };
 
 export default async function ContactPage() {
   const settings = await getSettings();
+  const wa = whatsappContact(settings.whatsapp);
 
   return (
     <>
@@ -37,12 +38,12 @@ export default async function ContactPage() {
                 {settings.phone2 && <p dir="ltr" className="text-sm text-slate-600">{settings.phone2}</p>}
               </div>
             )}
-            {settings.whatsapp && whatsappLink(settings.whatsapp) && (
+            {wa && (
               <div className="card p-6">
                 <div className="mb-1 text-2xl">💬</div>
                 <h3 className="mb-1 font-extrabold text-navy-900">واتساب</h3>
-                <a href={whatsappLink(settings.whatsapp)!} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-sm text-navy-600 hover:underline">
-                  {settings.whatsapp}
+                <a href={wa.href} target="_blank" rel="noopener noreferrer" dir={wa.isNumber ? "ltr" : undefined} className="text-sm text-navy-600 hover:underline">
+                  {wa.label}
                 </a>
               </div>
             )}
