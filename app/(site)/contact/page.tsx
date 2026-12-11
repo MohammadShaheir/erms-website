@@ -1,3 +1,4 @@
+import { whatsappLink } from "@/lib/whatsapp";
 import { getSettings } from "@/lib/settings";
 import PageHeader from "@/components/PageHeader";
 import ContactForm from "./ContactForm";
@@ -34,6 +35,15 @@ export default async function ContactPage() {
                 <h3 className="mb-1 font-extrabold text-navy-900">الهاتف</h3>
                 <p dir="ltr" className="text-sm text-slate-600">{settings.phone1}</p>
                 {settings.phone2 && <p dir="ltr" className="text-sm text-slate-600">{settings.phone2}</p>}
+              </div>
+            )}
+            {settings.whatsapp && whatsappLink(settings.whatsapp) && (
+              <div className="card p-6">
+                <div className="mb-1 text-2xl">💬</div>
+                <h3 className="mb-1 font-extrabold text-navy-900">واتساب</h3>
+                <a href={whatsappLink(settings.whatsapp)!} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-sm text-navy-600 hover:underline">
+                  {settings.whatsapp}
+                </a>
               </div>
             )}
             {settings.facebook && (

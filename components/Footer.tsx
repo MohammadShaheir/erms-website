@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export default function Footer({ settings }: { settings: Record<string, string> }) {
   return (
@@ -35,6 +36,14 @@ export default function Footer({ settings }: { settings: Record<string, string> 
               </li>
             )}
             {settings.phone1 && <li>📞 <span dir="ltr">{settings.phone1}</span></li>}
+            {settings.whatsapp && whatsappLink(settings.whatsapp) && (
+              <li>
+                💬{" "}
+                <a href={whatsappLink(settings.whatsapp)!} target="_blank" rel="noopener noreferrer" className="hover:text-accent" dir="ltr">
+                  {settings.whatsapp}
+                </a>
+              </li>
+            )}
             {settings.facebook && (
               <li>
                 👍{" "}

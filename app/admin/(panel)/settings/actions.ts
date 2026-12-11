@@ -10,7 +10,7 @@ export async function saveSettings(formData: FormData) {
   const keys = [
     "siteName", "heroTitle", "heroSubtitle", "aboutBrief", "aboutIntro",
     "aboutHistory", "aboutFounders", "aboutGoals", "aboutMission", "aboutTargets",
-    "aboutAchievements", "aboutMotto", "activities", "membership", "email", "phone1", "phone2",
+    "aboutAchievements", "aboutMotto", "aboutMottoAr", "activities", "membership", "email", "phone1", "phone2", "whatsapp",
     "address", "facebook", "founderFacebook", "regNumber", "foundedDate",
   ];
   for (const key of keys) {
