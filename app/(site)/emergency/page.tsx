@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
-import { parseEmergencyNumbers } from "@/lib/emergency";
+import { parseEmergencyNumbers, parseSources } from "@/lib/emergency";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 
@@ -34,6 +34,12 @@ export default async function EmergencyPage() {
           ))}
         </div>
         <p className="mt-4 text-sm text-slate-500">اضغط على الرقم للاتصال مباشرة من الموبايل.</p>
+        {parseSources(settings.emergencySources ?? "").map((s) => (
+          <p key={s.url} className="mt-1 text-sm text-slate-500">
+            المصدر:{" "}
+            <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-navy-600 hover:underline">{s.title}</a>
+          </p>
+        ))}
       </section>
 
       {guides.length > 0 && (

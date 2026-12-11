@@ -32,5 +32,8 @@ export const SETTING_DEFAULTS: Record<string, string> = {
     "طوارئ المياه|125",
     "شرطة السياحة|126",
   ].join("\n"),
+  // Shown under the emergency numbers: one "title|url" per line.
+  emergencySources:
+    "الجهاز القومي لتنظيم الاتصالات (NTRA): أرقام الطوارئ في مصر|https://www.itu.int/en/ITU-T/Workshops-and-Seminars/bsg/20191022/Documents/Yasmina%20Alaa%20-%20Emergency%20Numbers.pdf",
   aboutMottoAr: "السلامة ليست وليدة الصدفة\nوالجودة لا تأتي بالخطأ",
 };

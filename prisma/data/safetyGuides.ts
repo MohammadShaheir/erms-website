@@ -28,7 +28,7 @@ export const SAFETY_GUIDES = [
     ],
     callWhen: "اتصل بالمطافئ 180 فورًا لأي حريق مش قادر تطفيه في ثواني، وبالإسعاف 123 لو في إصابات أو حد استنشق دخان.",
     sources: [
-      "الدفاع المدني بولاية ميزوري: خطة الهروب من الحريق|https://dfs.dps.mo.gov/safetytips/fire-escaping.php",
+      "إدارة السلامة من الحرائق بولاية ميزوري: خطة الهروب من الحريق|https://dfs.dps.mo.gov/safetytips/fire-escaping.php",
       "فرقة إطفاء لندن: حريق الطاسة|https://www.london-fire.gov.uk/safety/the-home/cooking/pan-fires",
       "إطفاء كامبريدجشير: حريق طاسة الزيت|https://www.cambsfire.gov.uk/home-safety/specific-safety-advice/chip-pan",
     ],
