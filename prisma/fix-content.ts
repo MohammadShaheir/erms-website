@@ -19,9 +19,8 @@ const textFixes: [string, string][] = [
     "أسسها مجموعة من الأساتذة والدارسين المهتمين بعلوم المخاطر بكلية الهندسة جامعة القاهرة",
     "أسسها مجموعة من أساتذة وطلبة الدراسات العليا لهندسة المخاطر بكلية الهندسة جامعة القاهرة",
   ],
-  // Admin-only notes that leaked into public text.
+  // Admin-only note that leaked into the public PhD description.
   [" (يمكن تعديل تفاصيل البرنامج ومقرراته من لوحة التحكم)", ""],
-  [" (نموذج تجريبي — يمكن تعديله أو حذفه من لوحة التحكم)", ""],
   // No external accreditation is confirmed.
   ["شهادة معتمدة من الجمعية", "شهادة حضور من الجمعية"],
 ];
@@ -60,24 +59,6 @@ async function main() {
     if (body !== n.body || excerpt !== n.excerpt) {
       await db.news.update({ where: { id: n.id }, data: { body, excerpt } });
       console.log(`news "${n.title}" updated`);
-      changed++;
-    }
-  }
-
-  for (const c of await db.conference.findMany()) {
-    const description = fix(c.description);
-    if (description !== c.description) {
-      await db.conference.update({ where: { id: c.id }, data: { description } });
-      console.log(`conference "${c.title}" updated`);
-      changed++;
-    }
-  }
-
-  for (const j of await db.journalIssue.findMany()) {
-    const description = fix(j.description);
-    if (description !== j.description) {
-      await db.journalIssue.update({ where: { id: j.id }, data: { description } });
-      console.log(`journal issue "${j.title}" updated`);
       changed++;
     }
   }
