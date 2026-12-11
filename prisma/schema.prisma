@@ -113,3 +113,21 @@ model ContactMessage {
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
 }
+
+model SafetyGuide {
+  id        Int      @id @default(autoincrement())
+  title     String
+  icon      String   @default("⚠️")
+  summary   String   @default("")
+  doSteps   String   @default("")
+  dontSteps String   @default("")
+  callWhen  String   @default("")
+  // Who reviewed the guide and when, e.g. "م. فلان — ديسمبر 2026". Shown on the page.
+  reviewedBy String  @default("")
+  // Sources the guide is based on, one "title|url" per line. Shown on the page.
+  sources    String  @default("")
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
