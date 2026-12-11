@@ -25,6 +25,7 @@ export default async function AdminGuidesPage() {
               <div className="text-xs text-slate-400">
                 ترتيب {g.order}
                 {!g.published && <span className="mr-2 rounded bg-slate-200 px-2 py-0.5 font-bold">مسودة</span>}
+                {!g.reviewedBy && <span className="mr-2 rounded bg-amber-100 px-2 py-0.5 font-bold text-amber-800">لم يُراجع بعد</span>}
               </div>
             </div>
             <Link href={`/admin/guides/${g.id}`} className="rounded-lg bg-navy-50 px-3 py-1.5 text-sm font-bold text-navy-800 hover:bg-navy-100">

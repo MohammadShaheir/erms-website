@@ -199,6 +199,8 @@ async function main() {
         dontSteps: g.dontSteps.join("\n"),
         callWhen: g.callWhen,
         order: i + 1,
+        // Drafts until a qualified member reviews them from /admin/guides.
+        published: false,
       })),
     });
   }

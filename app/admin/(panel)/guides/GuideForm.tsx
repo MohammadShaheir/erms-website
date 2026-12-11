@@ -39,6 +39,11 @@ export default function GuideForm({
         <label className="label">متى تتصل بالطوارئ</label>
         <textarea name="callWhen" rows={3} defaultValue={item?.callWhen} className="input" />
       </div>
+      <div>
+        <label className="label">راجعه (الاسم والتاريخ)، مثال: م. فلان الفلاني — ديسمبر 2026</label>
+        <input name="reviewedBy" defaultValue={item?.reviewedBy} className="input" />
+        <p className="mt-1 text-xs text-slate-500">متنشرش الدليل غير بعد ما مختص من الجمعية (مهندس سلامة أو طبيب) يراجعه ويتكتب اسمه هنا.</p>
+      </div>
       <label className="flex items-center gap-2 font-bold text-slate-700">
         <input type="checkbox" name="published" defaultChecked={item ? item.published : true} className="h-4 w-4" />
         منشور على الموقع

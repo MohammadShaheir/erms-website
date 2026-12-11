@@ -43,9 +43,10 @@ export default async function GuidePage({ params }: { params: Promise<{ id: stri
         )}
       </div>
 
-      <p className="mt-10 text-sm text-slate-500">
-        هذه إرشادات توعوية عامة من الجمعية، ولا تغني عن الاتصال بالطوارئ أو حضور دورة إسعافات أولية معتمدة.
-      </p>
+      <div className="mt-10 space-y-1 text-sm text-slate-500">
+        {g.reviewedBy && <p className="font-bold text-slate-600">راجعه: {g.reviewedBy}</p>}
+        <p>الدليل ده للتوعية ومش بديل عن دورة إسعافات أولية معتمدة. في أي خطر على الحياة اتصل بالطوارئ الأول.</p>
+      </div>
     </article>
   );
 }

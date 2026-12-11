@@ -58,7 +58,7 @@ export default async function EmergencyPage() {
       )}
 
       <p className="mx-auto max-w-4xl px-4 py-8 text-center text-sm text-slate-500">
-        هذه إرشادات توعوية عامة من الجمعية، ولا تغني عن الاتصال بالطوارئ أو حضور دورة إسعافات أولية معتمدة.
+        الأدلة دي للتوعية ومش بديل عن دورة إسعافات أولية معتمدة. في أي خطر على الحياة اتصل بالطوارئ الأول.
       </p>
     </div>
   );
