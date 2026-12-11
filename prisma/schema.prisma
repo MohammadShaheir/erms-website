@@ -113,3 +113,17 @@ model ContactMessage {
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
 }
+
+model SafetyGuide {
+  id        Int      @id @default(autoincrement())
+  title     String
+  icon      String   @default("⚠️")
+  summary   String   @default("")
+  doSteps   String   @default("")
+  dontSteps String   @default("")
+  callWhen  String   @default("")
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

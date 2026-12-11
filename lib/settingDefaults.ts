@@ -21,5 +21,16 @@ export const SETTING_DEFAULTS: Record<string, string> = {
     "كذلك قام بعض أفراد الجمعية بعملية تقييم شاملة لمباني هندسة القاهرة لبيان مصادر الخطر والتنبيه عليها.",
   ].join("\n"),
   aboutMotto: "SAFETY IS NO ACCIDENT\nQUALITY IS NO MISTAKE",
+  // One number per line: name|number. Sources: NTRA Egypt (numbering dept.)
+  // and the UK FCDO Egypt travel advice; review before changing.
+  emergencyNumbers: [
+    "الإسعاف|123",
+    "المطافئ والحماية المدنية|180",
+    "شرطة النجدة|122",
+    "طوارئ الغاز|129",
+    "طوارئ الكهرباء|121",
+    "طوارئ المياه|125",
+    "شرطة السياحة|126",
+  ].join("\n"),
   aboutMottoAr: "السلامة ليست وليدة الصدفة\nوالجودة لا تأتي بالخطأ",
 };

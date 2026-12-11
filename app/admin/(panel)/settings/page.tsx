@@ -32,6 +32,7 @@ const areaFields: [string, string, number][] = [
   ["aboutMottoAr", "ترجمة مفهوم الرسالة بالعربي (كل جملة في سطر)", 2],
   ["activities", "أنشطة الجمعية (كل نشاط في سطر)", 8],
   ["membership", "شروط العضوية (كل شرط في سطر)", 6],
+  ["emergencyNumbers", "أرقام الطوارئ (كل رقم في سطر بالشكل: الاسم|الرقم)", 8],
 ];
 
 export default async function AdminSettingsPage() {

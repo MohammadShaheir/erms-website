@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { SETTING_DEFAULTS } from "../lib/settingDefaults";
+import { SAFETY_GUIDES } from "./data/safetyGuides";
 
 const db = new PrismaClient();
 
@@ -184,6 +185,21 @@ async function main() {
         image: "/img/risk-management.png",
         published: false,
       },
+    });
+  }
+
+  // ----- Safety guides ("what to do if") -----
+  if ((await db.safetyGuide.count()) === 0) {
+    await db.safetyGuide.createMany({
+      data: SAFETY_GUIDES.map((g, i) => ({
+        title: g.title,
+        icon: g.icon,
+        summary: g.summary,
+        doSteps: g.doSteps.join("\n"),
+        dontSteps: g.dontSteps.join("\n"),
+        callWhen: g.callWhen,
+        order: i + 1,
+      })),
     });
   }
 
