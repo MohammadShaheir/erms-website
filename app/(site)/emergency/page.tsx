@@ -11,7 +11,10 @@ export const metadata = { title: "الطوارئ وأدلة السلامة" };
 export default async function EmergencyPage() {
   const [settings, guides] = await Promise.all([
     getSettings(),
-    db.safetyGuide.findMany({ where: { published: true }, orderBy: [{ order: "asc" }, { id: "asc" }] }),
+    // Numbers must show even if the guides table isn't there yet (before `prisma db push`).
+    db.safetyGuide
+      .findMany({ where: { published: true }, orderBy: [{ order: "asc" }, { id: "asc" }] })
+      .catch(() => []),
   ]);
   const numbers = parseEmergencyNumbers(settings.emergencyNumbers);
 
