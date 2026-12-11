@@ -94,6 +94,13 @@ export default async function AboutPage() {
                 <p key={i} className={i % 2 ? "text-accent" : ""}>{line}</p>
               ))}
             </div>
+            {settings.aboutMottoAr && (
+              <div className="mt-3 space-y-1 text-lg font-bold text-navy-100 sm:text-xl">
+                {settings.aboutMottoAr.split("\n").filter(Boolean).map((line, i) => (
+                  <p key={i}>{line}</p>
+                ))}
+              </div>
+            )}
             {settings.facebook && (
               <a
                 href={settings.facebook}
