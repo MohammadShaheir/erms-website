@@ -12,7 +12,8 @@ const textFields: [string, string][] = [
   ["phone1", "هاتف 1"],
   ["phone2", "هاتف 2"],
   ["address", "العنوان"],
-  ["facebook", "رابط فيسبوك"],
+  ["facebook", "رابط صفحة الجمعية على فيسبوك"],
+  ["founderFacebook", "رابط فيسبوك أ.د/ فؤاد خلف (صفحة من نحن)"],
   ["regNumber", "رقم الإشهار"],
   ["foundedDate", "تاريخ التأسيس"],
 ];

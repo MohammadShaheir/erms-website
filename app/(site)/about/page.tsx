@@ -40,6 +40,16 @@ export default async function AboutPage() {
                     {icon} {title}
                   </h3>
                   <p className="prose-ar text-slate-600">{settings[key]}</p>
+                  {key === "aboutHistory" && settings.founderFacebook && (
+                    <a
+                      href={settings.founderFacebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-block text-sm font-bold text-navy-600 hover:text-accent hover:underline"
+                    >
+                      صفحة أ.د/ فؤاد خلف على فيسبوك ←
+                    </a>
+                  )}
                 </div>
               </Reveal>
             ) : null
