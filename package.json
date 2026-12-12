@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsx scripts/deploy-db.ts && next build",
     "start": "next start",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "db:fix-content": "tsx prisma/fix-content.ts",
+    "db:migrate-data": "tsx prisma/migrate-data.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

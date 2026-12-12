@@ -1,14 +1,16 @@
 /**
- * One-time content fixes for a database seeded before these corrections.
- * Run once with: npm run db:fix-content
+ * One-time data changes for the live database, run automatically on every
+ * production deploy (scripts/deploy-db.ts) after the schema is synced.
  *
- * Safe to run more than once: each fix only replaces the exact old wording,
- * so text already edited from the admin panel is left untouched.
+ * Each migration runs once: its id is recorded in the Setting row
+ * "_dataMigrations", so later admin edits are never undone by a redeploy.
+ * Add new entries at the end; never rename or reorder existing ids.
  */
-import { PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
 import { SETTING_DEFAULTS } from "../lib/settingDefaults";
+import { SAFETY_GUIDES } from "./data/safetyGuides";
 
-const db = new PrismaClient();
+type Migration = { id: string; run: (db: PrismaClient, log: (m: string) => void) => Promise<void> };
 
 const OLD_HISTORY =
   "تأسست الجمعية من قِبل طلبة الدراسات العليا لهندسة المخاطر وأُشهرت في عام 2011 تحت رقم 3880، وتولى رئاستها أ.د/ فؤاد خلف أستاذ هندسة البترول بكلية الهندسة جامعة القاهرة، واتخذت الجمعية مقرًا لها بمبنى 32 بالكلية.";
@@ -33,7 +35,7 @@ function fix(text: string): string {
   return out;
 }
 
-async function main() {
+async function phase1ContentFixes(db: PrismaClient, log: (m: string) => void) {
   let changed = 0;
 
   // Settings: About history (president wording) and any text fix.
@@ -41,7 +43,7 @@ async function main() {
     const value = row.value.trim() === OLD_HISTORY ? SETTING_DEFAULTS.aboutHistory : fix(row.value);
     if (value !== row.value) {
       await db.setting.update({ where: { key: row.key }, data: { value } });
-      console.log(`setting ${row.key} updated`);
+      log(`setting ${row.key} updated`);
       changed++;
     }
   }
@@ -50,7 +52,7 @@ async function main() {
     const description = fix(p.description);
     if (description !== p.description) {
       await db.program.update({ where: { id: p.id }, data: { description } });
-      console.log(`program "${p.title}" updated`);
+      log(`program "${p.title}" updated`);
       changed++;
     }
   }
@@ -61,7 +63,7 @@ async function main() {
     data: { published: false },
   });
   if (demo.count) {
-    console.log(`news "${DEMO_NEWS_TITLE}" unpublished`);
+    log(`news "${DEMO_NEWS_TITLE}" unpublished`);
     changed += demo.count;
   }
 
@@ -70,17 +72,51 @@ async function main() {
     const excerpt = fix(n.excerpt);
     if (body !== n.body || excerpt !== n.excerpt) {
       await db.news.update({ where: { id: n.id }, data: { body, excerpt } });
-      console.log(`news "${n.title}" updated`);
+      log(`news "${n.title}" updated`);
       changed++;
     }
   }
 
-  console.log(changed ? `Done: ${changed} item(s) fixed.` : "Nothing to fix.");
+  log(changed ? `${changed} item(s) fixed` : "nothing to fix");
 }
 
-main()
-  .catch((e) => {
-    console.error(e);
-    process.exit(1);
-  })
-  .finally(() => db.$disconnect());
+async function safetyGuides(db: PrismaClient, log: (m: string) => void) {
+  if ((await db.safetyGuide.count()) > 0) return log("guides already exist, skipped");
+  await db.safetyGuide.createMany({
+    data: SAFETY_GUIDES.map((g, i) => ({
+      title: g.title,
+      icon: g.icon,
+      summary: g.summary,
+      doSteps: g.doSteps.join("\n"),
+      dontSteps: g.dontSteps.join("\n"),
+      callWhen: g.callWhen,
+      sources: g.sources.join("\n"),
+      order: i + 1,
+    })),
+  });
+  log(`${SAFETY_GUIDES.length} guides added`);
+}
+
+export const DATA_MIGRATIONS: Migration[] = [
+  { id: "2026-12-11-phase1-content-fixes", run: phase1ContentFixes },
+  { id: "2026-12-11-safety-guides", run: safetyGuides },
+];
+
+const KEY = "_dataMigrations";
+
+export async function runDataMigrations(db: PrismaClient) {
+  const row = await db.setting.findUnique({ where: { key: KEY } });
+  const done: string[] = row ? JSON.parse(row.value) : [];
+  for (const m of DATA_MIGRATIONS) {
+    if (done.includes(m.id)) continue;
+    const log = (msg: string) => console.log(`[data] ${m.id}: ${msg}`);
+    await m.run(db, log);
+    done.push(m.id);
+    await db.setting.upsert({
+      where: { key: KEY },
+      update: { value: JSON.stringify(done) },
+      create: { key: KEY, value: JSON.stringify(done) },
+    });
+  }
+  console.log(`[data] up to date (${done.length} migration(s) applied)`);
+}
