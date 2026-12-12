@@ -136,6 +136,20 @@ async function egyptianEmergencySource(db: PrismaClient, log: (m: string) => voi
   log(row ? "edited from admin, left as is" : "not saved, code default applies");
 }
 
+// The society's official WhatsApp number (Mohammad, 2026-12-12). A group
+// invite link must never be shown on the site, so it is replaced too.
+async function officialWhatsapp(db: PrismaClient, log: (m: string) => void) {
+  const row = await db.setting.findUnique({ where: { key: "whatsapp" } });
+  const v = row?.value.trim() ?? "";
+  if (v && !/chat\.whatsapp\.com/i.test(v)) return log("a number is already set, left as is");
+  await db.setting.upsert({
+    where: { key: "whatsapp" },
+    update: { value: SETTING_DEFAULTS.whatsapp },
+    create: { key: "whatsapp", value: SETTING_DEFAULTS.whatsapp },
+  });
+  log("official number set");
+}
+
 async function addNews(db: PrismaClient, log: (m: string) => void, item: { title: string; excerpt: string; body: string }) {
   if (await db.news.findFirst({ where: { title: item.title } })) return log("already exists, skipped");
   await db.news.create({ data: { ...item, published: true } });
@@ -149,6 +163,7 @@ export const DATA_MIGRATIONS: Migration[] = [
   { id: "2026-12-12-egyptian-emergency-source", run: egyptianEmergencySource },
   { id: "2026-12-12-launch-news", run: (db, log) => addNews(db, log, LAUNCH_NEWS) },
   { id: "2026-12-12-winter-article", run: (db, log) => addNews(db, log, WINTER_ARTICLE) },
+  { id: "2026-12-12-official-whatsapp", run: officialWhatsapp },
 ];
 
 const KEY = "_dataMigrations";
