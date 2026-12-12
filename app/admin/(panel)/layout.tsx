@@ -22,6 +22,9 @@ const navItems = [
   { href: "/admin/board", label: "مجلس الإدارة", icon: "👥" },
   { href: "/admin/committees", label: "اللجان", icon: "🗂️" },
   { href: "/admin/guides", label: "أدلة السلامة", icon: "🚨" },
+  { href: "/admin/gallery", label: "معرض الأنشطة", icon: "🖼️" },
+  { href: "/admin/faqs", label: "الأسئلة الشائعة", icon: "❓" },
+  { href: "/admin/partners", label: "الشركاء", icon: "🤝" },
   { href: "/admin/messages", label: "الرسائل", icon: "✉️" },
   { href: "/admin/settings", label: "إعدادات الموقع", icon: "⚙️" },
 ];

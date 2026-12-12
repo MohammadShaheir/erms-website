@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { db } from "@/lib/db";
+import Partners from "@/components/Partners";
 import { getSettings } from "@/lib/settings";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
@@ -184,8 +186,11 @@ export default async function AboutPage() {
               <li key={i}>{line}</li>
             ))}
           </ol>
+          <Link href="/membership" className="btn-primary mt-8 inline-block">قدّم طلب عضوية</Link>
         </div>
       </section>
+
+      <Partners />
     </>
   );
 }
