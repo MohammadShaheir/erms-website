@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { lines } from "@/lib/emergency";
 import RequestForm from "@/components/RequestForm";
+import { courseSchedule } from "@/lib/courses";
 
 export const dynamic = "force-dynamic";
 
@@ -17,9 +18,10 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
   const c = await db.course.findFirst({ where: { id: Number(id) || 0, published: true } });
   if (!c) notFound();
 
+  const schedule = courseSchedule(c);
   // Only the details the society has filled in are shown.
   const facts: [string, string, string | null][] = [
-    ["📅", "الموعد", c.nextDate],
+    ["📅", "الموعد", schedule.date],
     ["⏱", "المدة", c.duration],
     ["📍", "المكان", c.location],
     ["👥", "الفئة المستهدفة", c.audience],
@@ -76,17 +78,23 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
         </section>
       )}
 
-      {c.registrationOpen ? (
+      {schedule.open ? (
         <section className="card p-8">
           <h2 className="mb-6 text-2xl font-extrabold text-navy-900">سجّل في الدورة</h2>
           <RequestForm kind="course" subject={c.title} showOrganization messageLabel="ملاحظات (اختياري)" submitLabel="سجّلني" />
         </section>
       ) : (
-        <div className="rounded-xl bg-navy-50 p-8 text-center">
-          <h2 className="mb-2 text-xl font-extrabold text-navy-900">مهتم بالدورة دي؟</h2>
-          <p className="mb-5 text-slate-600">ابعتلنا وهنبلغك بالموعد الجاي.</p>
-          <Link href="/contact" className="btn-primary">اتصل بنا</Link>
-        </div>
+        <section className="card p-8">
+          <h2 className="mb-2 text-2xl font-extrabold text-navy-900">مهتم بهذه الدورة؟</h2>
+          <p className="mb-6 text-slate-600">أرسل بياناتك وسنبلغك بالموعد القادم.</p>
+          <RequestForm
+            kind="course"
+            subject={`بلّغني بموعد: ${c.title}`}
+            showOrganization
+            messageLabel="ملاحظات (اختياري)"
+            submitLabel="بلّغني بالموعد"
+          />
+        </section>
       )}
     </article>
   );

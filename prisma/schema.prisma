@@ -58,6 +58,7 @@ model Course {
   topics           String  @default("") // one per line
   instructor       String  @default("")
   nextDate         String  @default("") // free text, e.g. "15–17 يناير 2027"
+  startsOn         DateTime? // start day; once it has passed, nextDate is hidden and registration closes
   location         String  @default("")
   fees             String  @default("")
   certificate      String  @default("")

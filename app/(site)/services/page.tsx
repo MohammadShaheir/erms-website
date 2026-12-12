@@ -31,13 +31,14 @@ export default async function ServicesPage() {
       <section className="bg-slate-50 py-14">
         <div className="mx-auto max-w-3xl px-4">
           <h2 className="mb-2 text-2xl font-extrabold text-navy-900">اطلب استشارة</h2>
-          <p className="mb-6 text-slate-600">ابعتلنا طلبك وهنتواصل معاك لتحديد التفاصيل.</p>
+          <p className="mb-6 text-slate-600">أرسل طلبك وسنتواصل معك لتحديد التفاصيل.</p>
           <div className="card p-8">
             <RequestForm
               kind="consultation"
               subjectOptions={services.map((s) => s.title)}
               showOrganization
-              messageLabel="اوصف المكان أو الطلب باختصار"
+              messageLabel="صِف المكان أو الطلب باختصار"
+              requirePhone
             />
           </div>
         </div>

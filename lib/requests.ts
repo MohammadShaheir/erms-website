@@ -22,6 +22,9 @@ export async function submitRequest(_prev: RequestState, formData: FormData): Pr
 
   if (!KINDS.includes(kind as (typeof KINDS)[number])) return { ok: false, error: "نوع الطلب غير معروف" };
   if (!name || !email) return { ok: false, error: "يرجى كتابة الاسم والبريد الإلكتروني" };
+  // Follow-up in Egypt is mostly by phone, so consultations and memberships require it.
+  const phoneRequired = kind === "consultation" || kind === "membership" || text("requirePhone") === "1";
+  if (phoneRequired && phone.replace(/\D/g, "").length < 8) return { ok: false, error: "يرجى كتابة رقم موبايل صحيح" };
   if (!/^\S+@\S+\.\S+$/.test(email)) return { ok: false, error: "البريد الإلكتروني غير صحيح" };
 
   const body = [organization && `الجهة: ${organization}`, message].filter(Boolean).join("\n\n") || "—";

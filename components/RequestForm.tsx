@@ -12,6 +12,7 @@ export default function RequestForm({
   showOrganization = false,
   messageLabel = "تفاصيل إضافية",
   submitLabel = "إرسال الطلب",
+  requirePhone = false,
 }: {
   kind: "consultation" | "course" | "membership" | "volunteer";
   subject?: string;
@@ -20,6 +21,7 @@ export default function RequestForm({
   showOrganization?: boolean;
   messageLabel?: string;
   submitLabel?: string;
+  requirePhone?: boolean;
 }) {
   const [state, action, pending] = useActionState(submitRequest, null);
 
@@ -28,7 +30,7 @@ export default function RequestForm({
       <div className="rounded-xl bg-green-50 p-8 text-center">
         <div className="mb-2 text-4xl">✅</div>
         <h3 className="mb-1 text-xl font-extrabold text-green-800">تم إرسال طلبك بنجاح</h3>
-        <p className="text-green-700">هنتواصل معاك في أقرب وقت.</p>
+        <p className="text-green-700">سنتواصل معك في أقرب وقت.</p>
       </div>
     );
   }
@@ -36,6 +38,7 @@ export default function RequestForm({
   return (
     <form action={action} className="space-y-5">
       <input type="hidden" name="kind" value={kind} />
+      {requirePhone && <input type="hidden" name="requirePhone" value="1" />}
       {subject && <input type="hidden" name="subject" value={subject} />}
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -47,8 +50,8 @@ export default function RequestForm({
           <input name="email" type="email" required className="input" dir="ltr" placeholder="example@mail.com" />
         </div>
         <div>
-          <label className="label">رقم الموبايل</label>
-          <input name="phone" className="input" dir="ltr" placeholder="01xxxxxxxxx" />
+          <label className="label">رقم الموبايل{requirePhone && " *"}</label>
+          <input name="phone" type="tel" required={requirePhone} className="input" dir="ltr" placeholder="01xxxxxxxxx" />
         </div>
         {showOrganization && (
           <div>
@@ -69,6 +72,7 @@ export default function RequestForm({
         <label className="label">{messageLabel}</label>
         <textarea name="message" rows={4} className="input" />
       </div>
+      <p className="text-xs text-slate-500">تُستخدم بياناتك للتواصل معك بشأن طلبك فقط، ولا تُشارك مع أي جهة.</p>
       {state?.error && <div className="rounded-lg bg-red-50 px-4 py-3 font-bold text-red-700">{state.error}</div>}
       <button type="submit" disabled={pending} className="btn-primary disabled:opacity-50">
         {pending ? "جارٍ الإرسال..." : submitLabel}
