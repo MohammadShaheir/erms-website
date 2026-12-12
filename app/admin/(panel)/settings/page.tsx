@@ -60,6 +60,13 @@ export default async function AdminSettingsPage() {
             <textarea name={key} rows={rows} defaultValue={settings[key] ?? ""} className="input" />
           </div>
         ))}
+        <div>
+          <label className="label text-sm">استقبال طلبات العضوية أونلاين</label>
+          <select name="membershipOnline" defaultValue={settings.membershipOnline ?? "on"} className="input">
+            <option value="on">مفتوح: صفحة العضوية فيها نموذج طلب انضمام مبدئي</option>
+            <option value="off">مقفول: الصفحة تعرض الشروط بس ومعاها «للانضمام تواصل معنا»</option>
+          </select>
+        </div>
         <button className="btn-primary">حفظ الإعدادات</button>
       </form>
 

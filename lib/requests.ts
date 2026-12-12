@@ -1,6 +1,7 @@
 "use server";
 
 import { db } from "@/lib/db";
+import { getSettings } from "@/lib/settings";
 
 export type RequestState = { ok: boolean; error?: string } | null;
 
@@ -22,6 +23,8 @@ export async function submitRequest(_prev: RequestState, formData: FormData): Pr
 
   if (!KINDS.includes(kind as (typeof KINDS)[number])) return { ok: false, error: "نوع الطلب غير معروف" };
   if (!name || !email) return { ok: false, error: "يرجى كتابة الاسم والبريد الإلكتروني" };
+  if (kind === "membership" && (await getSettings()).membershipOnline === "off")
+    return { ok: false, error: "استقبال طلبات العضوية أونلاين متوقف حاليًا. تواصل معنا من صفحة اتصل بنا." };
   // Follow-up in Egypt is mostly by phone, so consultations and memberships require it.
   const phoneRequired = kind === "consultation" || kind === "membership" || text("requirePhone") === "1";
   if (phoneRequired && phone.replace(/\D/g, "").length < 8) return { ok: false, error: "يرجى كتابة رقم موبايل صحيح" };

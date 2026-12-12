@@ -26,7 +26,7 @@ export default function Footer({ settings, showFaq = false }: { settings: Record
             <li><Link href="/news" className="hover:text-accent">الأخبار</Link></li>
             <li><Link href="/emergency" className="hover:text-accent">الطوارئ وأدلة السلامة</Link></li>
             <li><Link href="/safety-checklist" className="hover:text-accent">قائمة فحص أمان البيت</Link></li>
-            <li><Link href="/membership" className="hover:text-accent">طلب عضوية</Link></li>
+            <li><Link href="/membership" className="hover:text-accent">العضوية</Link></li>
             {showFaq && <li><Link href="/faq" className="hover:text-accent">الأسئلة الشائعة</Link></li>}
             <li><Link href="/contact" className="hover:text-accent">اتصل بنا</Link></li>
           </ul>

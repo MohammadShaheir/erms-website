@@ -186,7 +186,7 @@ export default async function AboutPage() {
               <li key={i}>{line}</li>
             ))}
           </ol>
-          <Link href="/membership" className="btn-primary mt-8 inline-block">قدّم طلب عضوية</Link>
+          <Link href="/membership" className="btn-primary mt-8 inline-block">طريقة الانضمام</Link>
         </div>
       </section>
 
