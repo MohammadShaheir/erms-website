@@ -1,3 +1,4 @@
+import { KIND_LABELS } from "@/lib/requestKinds";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import DeleteButton from "@/components/admin/DeleteButton";
@@ -5,13 +6,6 @@ import { toggleRead, deleteMessage } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-const KIND_LABELS: Record<string, string> = {
-  contact: "رسالة تواصل",
-  consultation: "طلب استشارة",
-  course: "تسجيل في دورة",
-  membership: "طلب عضوية",
-  volunteer: "طلب تطوع",
-};
 
 export default async function AdminMessagesPage({ searchParams }: { searchParams: Promise<{ kind?: string }> }) {
   const { kind } = await searchParams;

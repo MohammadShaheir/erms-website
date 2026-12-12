@@ -19,6 +19,7 @@ function fields(formData: FormData) {
     topics: text("topics"),
     instructor: text("instructor"),
     nextDate: text("nextDate"),
+    startsOn: /^\d{4}-\d{2}-\d{2}$/.test(text("startsOn")) ? new Date(`${text("startsOn")}T00:00:00Z`) : null,
     location: text("location"),
     fees: text("fees"),
     certificate: text("certificate"),

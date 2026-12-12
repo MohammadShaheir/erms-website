@@ -35,8 +35,19 @@ export default function CourseForm({
         <legend className="px-2 font-extrabold text-navy-900">تفاصيل الدورة (بتظهر في صفحة الدورة لما تتملى بس)</legend>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="label">الموعد القادم</label>
+            <label className="label">الموعد القادم (كما يظهر للزائر)</label>
             <input name="nextDate" defaultValue={item?.nextDate} className="input" placeholder="مثال: 15–17 يناير 2027" />
+          </div>
+          <div>
+            <label className="label">تاريخ بداية الدورة</label>
+            <input
+              name="startsOn"
+              type="date"
+              defaultValue={item?.startsOn ? item.startsOn.toISOString().slice(0, 10) : ""}
+              className="input"
+              dir="ltr"
+            />
+            <p className="mt-1 text-xs text-slate-500">بعد التاريخ ده الموعد بيختفي من الموقع والتسجيل بيتقفل تلقائيًا، لحد ما تحدد موعد جديد.</p>
           </div>
           <div>
             <label className="label">المكان</label>
@@ -57,6 +68,7 @@ export default function CourseForm({
           <div>
             <label className="label">نوع الشهادة</label>
             <input name="certificate" defaultValue={item?.certificate} className="input" placeholder="مثال: شهادة حضور من الجمعية" />
+            <p className="mt-1 text-xs font-bold text-amber-700">لا تكتب «معتمدة» إلا مع ذكر جهة الاعتماد.</p>
           </div>
         </div>
         <div>
