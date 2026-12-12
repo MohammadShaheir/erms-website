@@ -35,7 +35,7 @@ export const SETTING_DEFAULTS: Record<string, string> = {
   // Shown under the emergency numbers: one "title|url" per line.
   emergencySources: [
     "محافظة الشرقية: أرقام الطوارئ|https://projects.sharkia.gov.eg/portal/emergency",
-    "الجهاز القومي لتنظيم الاتصالات (NTRA): أرقام الطوارئ في مصر|https://www.itu.int/en/ITU-T/Workshops-and-Seminars/bsg/20191022/Documents/Yasmina%20Alaa%20-%20Emergency%20Numbers.pdf",
+    "عرض للجهاز القومي لتنظيم الاتصالات (NTRA) في الاتحاد الدولي للاتصالات (2019): أرقام الطوارئ في مصر|https://www.itu.int/en/ITU-T/Workshops-and-Seminars/bsg/20191022/Documents/Yasmina%20Alaa%20-%20Emergency%20Numbers.pdf",
   ].join("\n"),
   // Printable home safety checklist (/safety-checklist): "# heading" starts a
   // section, every other line is one item.
@@ -52,12 +52,13 @@ export const SETTING_DEFAULTS: Record<string, string> = {
     "المشتركات (الماليتة) مش محمّلة بأجهزة كتير عالية الاستهلاك.",
     "كل اللي في البيت عارفين مكان المفتاح الرئيسي في اللوحة.",
     "# الحريق",
-    "في طفاية حريق في البيت، متعلقة قريب من المطبخ وقريب من باب خروج، والعداد بتاعها في المنطقة الخضرا.",
+    "في طفاية حريق بودرة متعددة الأغراض (ABC) في البيت، متعلقة قريب من المطبخ وقريب من باب خروج، والعداد بتاعها في المنطقة الخضرا.",
     "الكبار في البيت عارفين يستخدموها: اسحب المسمار، وجّه على قاعدة النار، اضغط، وحرّك يمين وشمال.",
     "في جهاز إنذار دخان جنب أوض النوم، وبنجربه مرة كل شهر.",
     "# الخروج والطوارئ",
     "السلم وطريق الخروج فاضيين من الكراكيب.",
     "مفتاح باب الشقة في مكان معروف قريب من الباب.",
+    "حديد الشبابيك والبلكونات (الحماية) ليه فتحة أو باب بيتفتح من جوه، ومفتاحه في مكان معروف.",
     "كل اللي في البيت حافظين أرقام الطوارئ (إسعاف 123، مطافئ 180، غاز 129، كهربا 121) ومتفقين على مكان تجمع بره البيت.",
   ].join("\n"),
   homeChecklistSources: [
