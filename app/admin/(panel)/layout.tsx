@@ -16,6 +16,7 @@ const navItems = [
   { href: "/admin/news", label: "الأخبار", icon: "📰" },
   { href: "/admin/conferences", label: "المؤتمرات", icon: "🎤" },
   { href: "/admin/courses", label: "الدورات التدريبية", icon: "🎓" },
+  { href: "/admin/services", label: "الخدمات والاستشارات", icon: "🛡️" },
   { href: "/admin/programs", label: "البرامج الدراسية", icon: "📚" },
   { href: "/admin/journal", label: "المجلة", icon: "📖" },
   { href: "/admin/board", label: "مجلس الإدارة", icon: "👥" },

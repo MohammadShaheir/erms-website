@@ -31,6 +31,47 @@ export default function CourseForm({
           <input name="order" type="number" defaultValue={item?.order ?? 0} className="input" />
         </div>
       </div>
+      <fieldset className="space-y-4 rounded-xl border border-slate-200 p-4">
+        <legend className="px-2 font-extrabold text-navy-900">تفاصيل الدورة (بتظهر في صفحة الدورة لما تتملى بس)</legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="label">الموعد القادم</label>
+            <input name="nextDate" defaultValue={item?.nextDate} className="input" placeholder="مثال: 15–17 يناير 2027" />
+          </div>
+          <div>
+            <label className="label">المكان</label>
+            <input name="location" defaultValue={item?.location} className="input" />
+          </div>
+          <div>
+            <label className="label">الفئة المستهدفة</label>
+            <input name="audience" defaultValue={item?.audience} className="input" />
+          </div>
+          <div>
+            <label className="label">المحاضر</label>
+            <input name="instructor" defaultValue={item?.instructor} className="input" />
+          </div>
+          <div>
+            <label className="label">الرسوم</label>
+            <input name="fees" defaultValue={item?.fees} className="input" />
+          </div>
+          <div>
+            <label className="label">نوع الشهادة</label>
+            <input name="certificate" defaultValue={item?.certificate} className="input" placeholder="مثال: شهادة حضور من الجمعية" />
+          </div>
+        </div>
+        <div>
+          <label className="label">محاور الدورة (كل محور في سطر)</label>
+          <textarea name="topics" rows={5} defaultValue={item?.topics} className="input" />
+        </div>
+        <div>
+          <label className="label">المراجع الفنية (كل مرجع في سطر، ولو له رابط: اسم المرجع|الرابط)</label>
+          <textarea name="references" rows={3} dir="auto" defaultValue={item?.references} className="input" />
+        </div>
+        <label className="flex items-center gap-2 font-bold text-slate-700">
+          <input type="checkbox" name="registrationOpen" defaultChecked={item?.registrationOpen ?? false} className="h-4 w-4" />
+          التسجيل مفتوح (يظهر نموذج تسجيل في صفحة الدورة، والطلبات بتوصل في الرسائل)
+        </label>
+      </fieldset>
       <div>
         <label className="label">الصورة {item?.image && "(اترك الحقل فارغًا للإبقاء على الحالية)"}</label>
         {item?.image && (

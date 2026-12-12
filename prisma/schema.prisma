@@ -53,6 +53,16 @@ model Course {
   order       Int      @default(0)
   published   Boolean  @default(true)
   createdAt   DateTime @default(now())
+  // Details shown on /training/[id] only when filled in from the admin.
+  audience         String  @default("")
+  topics           String  @default("") // one per line
+  instructor       String  @default("")
+  nextDate         String  @default("") // free text, e.g. "15–17 يناير 2027"
+  location         String  @default("")
+  fees             String  @default("")
+  certificate      String  @default("")
+  references       String  @default("") // one per line: "title|url" or plain text
+  registrationOpen Boolean @default(false)
 }
 
 model Program {
@@ -110,6 +120,8 @@ model ContactMessage {
   phone     String?
   subject   String?
   message   String
+  // contact | consultation | course | membership | volunteer
+  kind      String   @default("contact")
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
 }
@@ -130,4 +142,13 @@ model SafetyGuide {
   published Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Service {
+  id          Int     @id @default(autoincrement())
+  title       String
+  icon        String  @default("🛡️")
+  description String  @default("")
+  order       Int     @default(0)
+  published   Boolean @default(true)
 }
