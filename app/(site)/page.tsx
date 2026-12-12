@@ -1,3 +1,4 @@
+import Partners from "@/components/Partners";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
@@ -161,6 +162,8 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <Partners />
     </>
   );
 }

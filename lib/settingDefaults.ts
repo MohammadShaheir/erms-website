@@ -69,5 +69,7 @@ export const SETTING_DEFAULTS: Record<string, string> = {
     "حكومة كوينزلاند: السلامة مع أنابيب الغاز|https://www.qld.gov.au/emergency/safety/home/gas/cylinder-safety",
     "مراكز السيطرة على الأمراض الأمريكية (CDC): أساسيات التسمم بأول أكسيد الكربون|https://www.cdc.gov/carbon-monoxide/about/index.html",
   ].join("\n"),
+  // "on": /membership shows the online application form; "off": terms + contact link only.
+  membershipOnline: "on",
   aboutMottoAr: "السلامة ليست وليدة الصدفة\nوالجودة لا تأتي بالخطأ",
 };

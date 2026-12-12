@@ -44,26 +44,26 @@ model Conference {
 }
 
 model Course {
-  id          Int      @id @default(autoincrement())
-  title       String
-  description String   @default("")
-  category    String   @default("عام")
-  duration    String?
-  image       String?
-  order       Int      @default(0)
-  published   Boolean  @default(true)
-  createdAt   DateTime @default(now())
+  id               Int      @id @default(autoincrement())
+  title            String
+  description      String   @default("")
+  category         String   @default("عام")
+  duration         String?
+  image            String?
+  order            Int      @default(0)
+  published        Boolean  @default(true)
+  createdAt        DateTime @default(now())
   // Details shown on /training/[id] only when filled in from the admin.
-  audience         String  @default("")
-  topics           String  @default("") // one per line
-  instructor       String  @default("")
-  nextDate         String  @default("") // free text, e.g. "15–17 يناير 2027"
+  audience         String   @default("")
+  topics           String   @default("") // one per line
+  instructor       String   @default("")
+  nextDate         String   @default("") // free text, e.g. "15–17 يناير 2027"
   startsOn         DateTime? // start day; once it has passed, nextDate is hidden and registration closes
-  location         String  @default("")
-  fees             String  @default("")
-  certificate      String  @default("")
-  references       String  @default("") // one per line: "title|url" or plain text
-  registrationOpen Boolean @default(false)
+  location         String   @default("")
+  fees             String   @default("")
+  certificate      String   @default("")
+  references       String   @default("") // one per line: "title|url" or plain text
+  registrationOpen Boolean  @default(false)
 }
 
 model Program {
@@ -128,21 +128,21 @@ model ContactMessage {
 }
 
 model SafetyGuide {
-  id        Int      @id @default(autoincrement())
-  title     String
-  icon      String   @default("⚠️")
-  summary   String   @default("")
-  doSteps   String   @default("")
-  dontSteps String   @default("")
-  callWhen  String   @default("")
+  id         Int      @id @default(autoincrement())
+  title      String
+  icon       String   @default("⚠️")
+  summary    String   @default("")
+  doSteps    String   @default("")
+  dontSteps  String   @default("")
+  callWhen   String   @default("")
   // Who reviewed the guide and when, e.g. "م. فلان — ديسمبر 2026". Shown on the page.
-  reviewedBy String  @default("")
+  reviewedBy String   @default("")
   // Sources the guide is based on, one "title|url" per line. Shown on the page.
-  sources    String  @default("")
-  order     Int      @default(0)
-  published Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  sources    String   @default("")
+  order      Int      @default(0)
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 model Service {
@@ -152,4 +152,42 @@ model Service {
   description String  @default("")
   order       Int     @default(0)
   published   Boolean @default(true)
+}
+
+model Album {
+  id          Int      @id @default(autoincrement())
+  title       String
+  date        String   @default("") // free text, e.g. "مارس 2019"
+  location    String   @default("")
+  description String   @default("")
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  photos      Photo[]
+}
+
+model Photo {
+  id      Int    @id @default(autoincrement())
+  albumId Int
+  album   Album  @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  url     String
+  caption String @default("")
+  order   Int    @default(0)
+}
+
+model Faq {
+  id        Int     @id @default(autoincrement())
+  question  String
+  answer    String
+  order     Int     @default(0)
+  published Boolean @default(true)
+}
+
+model Partner {
+  id        Int     @id @default(autoincrement())
+  name      String
+  logo      String?
+  url       String  @default("")
+  order     Int     @default(0)
+  published Boolean @default(true)
 }
