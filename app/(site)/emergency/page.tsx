@@ -66,6 +66,16 @@ export default async function EmergencyPage() {
         </section>
       )}
 
+      <section className="mx-auto max-w-6xl px-4 pt-10">
+        <Link href="/safety-checklist" className="card flex flex-wrap items-center justify-between gap-4 border-r-4 border-r-accent p-6 transition hover:shadow-lg">
+          <div>
+            <h2 className="text-xl font-extrabold text-navy-900">✅ قائمة فحص أمان البيت</h2>
+            <p className="mt-1 text-sm text-slate-600">الغاز، الكهربا، الحريق، وطريق الخروج. اطبعها وامشي عليها مع أسرتك.</p>
+          </div>
+          <span className="font-bold text-navy-600">افتح القائمة ←</span>
+        </Link>
+      </section>
+
       <p className="mx-auto max-w-4xl px-4 py-8 text-center text-sm text-slate-500">
         الأدلة دي للتوعية ومش بديل عن دورة إسعافات أولية معتمدة. في أي خطر على الحياة اتصل بالطوارئ الأول.
       </p>
