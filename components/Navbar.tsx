@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-const links = [
+const baseLinks = [
   { href: "/", label: "الرئيسية" },
   { href: "/about", label: "من نحن" },
   { href: "/conferences", label: "المؤتمرات" },
@@ -15,7 +15,11 @@ const links = [
   { href: "/contact", label: "اتصل بنا" },
 ];
 
-export default function Navbar() {
+type NavLink = { href: string; label: string };
+
+/** extraLinks are inserted before "اتصل بنا" (e.g. sections that only show once they have content). */
+export default function Navbar({ extraLinks = [] }: { extraLinks?: NavLink[] }) {
+  const links = [...baseLinks.slice(0, -1), ...extraLinks, baseLinks[baseLinks.length - 1]];
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 

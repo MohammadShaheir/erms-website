@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { KIND_LABELS } from "@/lib/requestKinds";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,8 @@ export default async function AdminDashboard() {
     db.contactMessage.count({ where: { read: false } }),
   ]);
 
+  const unreadByKind = await db.contactMessage.groupBy({ by: ["kind"], where: { read: false }, _count: true });
+
   const cards = [
     { label: "الأخبار", count: news, href: "/admin/news", icon: "📰" },
     { label: "المؤتمرات", count: conferences, href: "/admin/conferences", icon: "🎤" },
@@ -28,6 +31,22 @@ export default async function AdminDashboard() {
   return (
     <div>
       <h1 className="mb-8 text-2xl font-extrabold text-navy-900">مرحبًا بك في لوحة التحكم</h1>
+      {unread > 0 && (
+        <div className="mb-8 rounded-xl border-2 border-accent bg-accent/10 p-5">
+          <div className="mb-3 text-lg font-extrabold text-navy-900">📬 عندك {unread} طلب/رسالة جديدة محتاجة رد</div>
+          <div className="flex flex-wrap gap-2">
+            {unreadByKind.map((k) => (
+              <Link
+                key={k.kind}
+                href={`/admin/messages?kind=${k.kind}`}
+                className="rounded-full bg-white px-4 py-1.5 text-sm font-bold text-navy-900 shadow-sm hover:bg-navy-50"
+              >
+                {KIND_LABELS[k.kind] ?? k.kind}: {k._count}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {cards.map((c) => (
           <Link key={c.href} href={c.href} className="card relative p-6 hover:border-navy-600">

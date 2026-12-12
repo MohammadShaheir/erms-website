@@ -7,6 +7,7 @@ import { requireAdmin } from "@/lib/auth";
 import { saveUpload } from "@/lib/upload";
 
 function fields(formData: FormData) {
+  const text = (k: string) => String(formData.get(k) ?? "").trim();
   return {
     title: String(formData.get("title") ?? "").trim(),
     description: String(formData.get("description") ?? "").trim(),
@@ -14,6 +15,16 @@ function fields(formData: FormData) {
     duration: String(formData.get("duration") ?? "").trim() || null,
     order: Number(formData.get("order") ?? 0) || 0,
     published: formData.get("published") === "on",
+    audience: text("audience"),
+    topics: text("topics"),
+    instructor: text("instructor"),
+    nextDate: text("nextDate"),
+    startsOn: /^\d{4}-\d{2}-\d{2}$/.test(text("startsOn")) ? new Date(`${text("startsOn")}T00:00:00Z`) : null,
+    location: text("location"),
+    fees: text("fees"),
+    certificate: text("certificate"),
+    references: text("references"),
+    registrationOpen: formData.get("registrationOpen") === "on",
   };
 }
 
