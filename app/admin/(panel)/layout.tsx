@@ -34,7 +34,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <aside className="hidden w-64 shrink-0 flex-col bg-navy-900 text-white md:flex">
         <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/logo.png" alt="" className="h-10 w-10 object-contain" />
+          <img src="/img/logo.png" alt="" className="h-11 w-auto object-contain" />
           <div>
             <div className="text-sm font-extrabold">لوحة التحكم</div>
             <div className="text-xs text-navy-200">{session.name}</div>

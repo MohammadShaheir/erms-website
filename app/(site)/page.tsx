@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
+import HeroBanner from "@/components/HeroBanner";
 
 export const dynamic = "force-dynamic";
 
@@ -16,15 +17,15 @@ export default async function HomePage() {
 
   return (
     <>
+      <HeroBanner />
+
       {/* Hero */}
       <section
         className="relative bg-navy-900 bg-cover bg-center"
         style={{ backgroundImage: "url(/img/CaFromUp.jpg)" }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-navy-900/70 via-navy-900/80 to-navy-900/95" />
-        <div className="relative mx-auto max-w-6xl px-4 py-28 text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/logo.png" alt="شعار الجمعية" className="hero-item mx-auto mb-6 h-24 w-24 object-contain drop-shadow-lg" />
+        <div className="relative mx-auto max-w-6xl px-4 py-20 text-center">
           <h1 className="hero-item mb-4 text-4xl font-extrabold leading-tight text-white md:text-5xl">
             {settings.heroTitle ?? "معًا نحو حياة آمنة للمجتمع"}
           </h1>

@@ -24,7 +24,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/logo.png" alt="شعار الجمعية" className="h-11 w-11 object-contain" />
+          <img src="/img/logo.png" alt="شعار الجمعية" className="h-12 w-auto object-contain" />
           <div className="leading-tight">
             <div className="text-lg font-extrabold text-white">الجمعية المصرية لدرء المخاطر</div>
             <div className="text-xs text-navy-200">Egyptian Risk Mitigation Society</div>

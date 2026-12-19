@@ -9,7 +9,7 @@ export default function Footer({ settings }: { settings: Record<string, string> 
         <div>
           <div className="mb-4 flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/logo.png" alt="شعار الجمعية" className="h-12 w-12 object-contain" />
+            <img src="/img/logo.png" alt="شعار الجمعية" className="h-16 w-auto object-contain" />
             <div className="text-lg font-extrabold text-white">الجمعية المصرية لدرء المخاطر</div>
           </div>
           <p className="text-sm leading-7 text-navy-200">
