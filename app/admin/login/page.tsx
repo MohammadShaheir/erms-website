@@ -11,7 +11,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
         <div className="mb-8 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/logo.png" alt="الشعار" className="mx-auto mb-4 h-20 w-20 object-contain brightness-50" />
+          <img src="/img/logo.png" alt="الشعار" className="mx-auto mb-4 h-24 w-auto object-contain" />
           <h1 className="text-2xl font-extrabold text-navy-900">لوحة التحكم</h1>
           <p className="mt-1 text-sm text-slate-500">الجمعية المصرية لدرء المخاطر</p>
         </div>
