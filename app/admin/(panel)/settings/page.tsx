@@ -34,6 +34,8 @@ const areaFields: [string, string, number][] = [
   ["membership", "شروط العضوية (كل شرط في سطر)", 6],
   ["emergencyNumbers", "أرقام الطوارئ (كل رقم في سطر بالشكل: الاسم|الرقم)", 8],
   ["emergencySources", "مصادر أرقام الطوارئ (كل مصدر في سطر بالشكل: اسم المصدر|الرابط)", 2],
+  ["homeChecklist", "قائمة فحص أمان البيت (سطر يبدأ بـ # عنوان قسم، وكل سطر تاني بند)", 12],
+  ["homeChecklistSources", "مصادر قائمة الفحص (اسم المصدر|الرابط)", 4],
 ];
 
 export default async function AdminSettingsPage() {

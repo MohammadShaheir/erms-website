@@ -4,7 +4,7 @@ import { whatsappContact } from "@/lib/whatsapp";
 export default function Footer({ settings }: { settings: Record<string, string> }) {
   const wa = whatsappContact(settings.whatsapp);
   return (
-    <footer className="bg-navy-900 text-navy-100">
+    <footer className="print:hidden bg-navy-900 text-navy-100">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3">
         <div>
           <div className="mb-4 flex items-center gap-3">
@@ -25,6 +25,7 @@ export default function Footer({ settings }: { settings: Record<string, string> 
             <li><Link href="/programs" className="hover:text-accent">البرامج الدراسية</Link></li>
             <li><Link href="/news" className="hover:text-accent">الأخبار</Link></li>
             <li><Link href="/emergency" className="hover:text-accent">الطوارئ وأدلة السلامة</Link></li>
+            <li><Link href="/safety-checklist" className="hover:text-accent">قائمة فحص أمان البيت</Link></li>
             <li><Link href="/contact" className="hover:text-accent">اتصل بنا</Link></li>
           </ul>
         </div>

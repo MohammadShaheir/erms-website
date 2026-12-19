@@ -4,6 +4,7 @@
  * right away and can still be edited from the admin settings page.
  */
 export const SETTING_DEFAULTS: Record<string, string> = {
+  whatsapp: "+20 112 280 1280",
   founderFacebook: "https://www.facebook.com/share/1ELYtaoZw6/?mibextid=wwXIfr",
   aboutIntro:
     "الجمعية المصرية لدرء المخاطر هي إحدى جمعيات المجتمع المدني.\nإن هدف الجمعية التي أُنشئت من أجله هو نشر ثقافة الأمان ونشر الوعي بالمخاطر من أجل سلامة الفرد والمجتمع.",
@@ -33,7 +34,40 @@ export const SETTING_DEFAULTS: Record<string, string> = {
     "شرطة السياحة|126",
   ].join("\n"),
   // Shown under the emergency numbers: one "title|url" per line.
-  emergencySources:
-    "الجهاز القومي لتنظيم الاتصالات (NTRA): أرقام الطوارئ في مصر|https://www.itu.int/en/ITU-T/Workshops-and-Seminars/bsg/20191022/Documents/Yasmina%20Alaa%20-%20Emergency%20Numbers.pdf",
+  emergencySources: [
+    "محافظة الشرقية: أرقام الطوارئ|https://projects.sharkia.gov.eg/portal/emergency",
+    "عرض للجهاز القومي لتنظيم الاتصالات (NTRA) في الاتحاد الدولي للاتصالات (2019): أرقام الطوارئ في مصر|https://www.itu.int/en/ITU-T/Workshops-and-Seminars/bsg/20191022/Documents/Yasmina%20Alaa%20-%20Emergency%20Numbers.pdf",
+  ].join("\n"),
+  // Printable home safety checklist (/safety-checklist): "# heading" starts a
+  // section, every other line is one item.
+  homeChecklist: [
+    "# الغاز",
+    "خرطوم البوتاجاز أو الأنبوبة سليم، مفيهوش شروخ، ومتثبت كويس بأفيز، ولو عليه تاريخ صلاحية فهو لسه ساري.",
+    "الأنبوبة واقفة على طول وبعيد عن أي مصدر حرارة.",
+    "سخان الغاز له مدخنة طالعة لبره، واتعمله صيانة خلال آخر سنة.",
+    "المكان اللي فيه أجهزة غاز فيه تهوية دايمة.",
+    "كل اللي في البيت عارفين مكان محبس الغاز الرئيسي وإزاي يقفلوه.",
+    "# الكهربا",
+    "في لوحة الكهربا قاطع حماية من التسرب الأرضي (RCD)، وبنجرب زرار الاختبار (T) بتاعه كل 3 شهور.",
+    "مفيش فيش أو برايز سخنة أو عليها آثار حرق، ومفيش أسلاك مقشرة.",
+    "المشتركات (الماليتة) مش محمّلة بأجهزة كتير عالية الاستهلاك.",
+    "كل اللي في البيت عارفين مكان المفتاح الرئيسي في اللوحة.",
+    "# الحريق",
+    "في طفاية حريق بودرة متعددة الأغراض (ABC) في البيت، متعلقة قريب من المطبخ وقريب من باب خروج، والعداد بتاعها في المنطقة الخضرا.",
+    "الكبار في البيت عارفين يستخدموها: اسحب المسمار، وجّه على قاعدة النار، اضغط، وحرّك يمين وشمال.",
+    "في جهاز إنذار دخان جنب أوض النوم، وبنجربه مرة كل شهر.",
+    "# الخروج والطوارئ",
+    "السلم وطريق الخروج فاضيين من الكراكيب.",
+    "مفتاح باب الشقة في مكان معروف قريب من الباب.",
+    "حديد الشبابيك والبلكونات (الحماية) ليه فتحة أو باب بيتفتح من جوه، ومفتاحه في مكان معروف.",
+    "كل اللي في البيت حافظين أرقام الطوارئ (إسعاف 123، مطافئ 180، غاز 129، كهربا 121) ومتفقين على مكان تجمع بره البيت.",
+  ].join("\n"),
+  homeChecklistSources: [
+    "إدارة الحرائق الأمريكية (USFA): أجهزة إنذار الدخان|https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+    "الصليب الأحمر الأمريكي: معدات السلامة من الحرائق|https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html",
+    "حكومة غرب أستراليا: قواطع الحماية من التسرب (RCD)|https://www.wa.gov.au/government/multi-step-guides/electrical-safety-home/rcd-safety-switches",
+    "حكومة كوينزلاند: السلامة مع أنابيب الغاز|https://www.qld.gov.au/emergency/safety/home/gas/cylinder-safety",
+    "مراكز السيطرة على الأمراض الأمريكية (CDC): أساسيات التسمم بأول أكسيد الكربون|https://www.cdc.gov/carbon-monoxide/about/index.html",
+  ].join("\n"),
   aboutMottoAr: "السلامة ليست وليدة الصدفة\nوالجودة لا تأتي بالخطأ",
 };
