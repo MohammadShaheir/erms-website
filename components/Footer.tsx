@@ -7,11 +7,12 @@ export default function Footer({ settings }: { settings: Record<string, string> 
     <footer className="bg-navy-900 text-navy-100">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3">
         <div>
-          <div className="mb-4 flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/logo.png" alt="شعار الجمعية" className="h-16 w-auto object-contain" />
-            <div className="text-lg font-extrabold text-white">الجمعية المصرية لدرء المخاطر</div>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/img/logo-full.png"
+            alt="شعار الجمعية المصرية لدرء المخاطر - Egyptian Risk Mitigation Society - نحو وطن أكثر أمناً"
+            className="mb-5 h-60 w-auto object-contain"
+          />
           <p className="text-sm leading-7 text-navy-200">
             جمعية خدمية مشهرة برقم {settings.regNumber ?? "3880/2011"} — تابعة لوزارة التضامن
             الاجتماعي، لا تهدف للربح.
