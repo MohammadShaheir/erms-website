@@ -9,6 +9,9 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
+  // Absolute base for the share image (og:image). Without it Vercel uses the
+  // project's production domain, which points at a domain the site doesn't use yet.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://erms-website-eta.vercel.app"),
   title: {
     default: "الجمعية المصرية لدرء المخاطر",
     template: "%s | الجمعية المصرية لدرء المخاطر",
